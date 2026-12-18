@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Unisex Salon — Rate Menu | Demo by Pixel & Pin</title>
+  <meta name="description" content="Live 1-page mobile rate menu and WhatsApp booking demo built by Pixel & Pin Studio (@pixelandpin.in)." />
+  <meta property="og:title" content="Aura Unisex Salon — Digital Rate Menu" />
+  <meta property="og:description" content="Tap to view services, prices, timings & book in 1 tap. Live demo by Pixel & Pin Studio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #E2E8F0;
+      color: #0F172A;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+    .app-shell {
+      max-width: 440px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: #F8FAFC;
+      box-shadow: 0 10px 35px rgba(15, 23, 42, 0.12);
+      position: relative;
+      padding-bottom: 96px;
+    }
+
+    /* 1. Top Demo Strip */
+    .demo-banner {
+      background: #0F172A;
+      color: #CBD5E1;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      padding: 10px 12px;
+    }
+    .demo-banner a { color: #60A5FA; text-decoration: none; }
+
+    .content { padding: 14px 16px 0; }
+
+    /* 2. Hero Card */
+    .hero-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .pill-tag {
+      display: inline-block;
+      background: #EFF6FF;
+      color: #2563EB;
+      font-family: 'Poppins', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .shop-name {
+      font-family: 'Poppins', sans-serif;
+      font-size: 23px;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .shop-loc { font-size: 13px; color: #64748B; margin-bottom: 12px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .badge-rating { background: #FEF9C3; color: #854D0E; }
+    .badge-open { background: #DCFCE7; color: #15803D; }
+
+    .hero-actions { display: grid; grid-template-columns: 1.35fr 1fr; gap: 10px; }
+    .btn {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 44px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: transform 0.1s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-wa { background: #16A34A; color: #FFFFFF; }
+    .btn-dir { background: #EFF6FF; color: #2563EB; border: 1.5px solid #BFDBFE; }
+
+    /* 3. Interactive Filter Tabs */
+    .tabs-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #F8FAFC;
+      padding: 14px 0 10px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      min-height: 38px;
+      border-radius: 999px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #334155;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tab-btn.active {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+    }
+
+    /* 4. Service Cards */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 6px 0 10px;
+    }
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .section-count { font-size: 12px; color: #64748B; font-weight: 500; }
+
+    .service-list { display: flex; flex-direction: column; gap: 10px; }
+    .service-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .service-info { flex: 1; }
+    .service-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 3px; }
+    .service-name {
+      font-family: 'Poppins', sans-serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #0F172A;
+      line-height: 1.25;
+    }
+    .pop-badge {
+      font-family: 'Poppins', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      background: #EFF6FF;
+      color: #2563EB;
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+    .service-desc { font-size: 12px; color: #64748B; }
+    .service-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .price {
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .book-mini {
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      background: #EFF6FF;
+      color: #2563EB;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* 5. Navy Combos Card */
+    .combos-card {
+      margin-top: 20px;
+      background: #0F172A;
+      border: 1.5px solid #2563EB;
+      border-radius: 20px;
+      padding: 18px;
+      color: #FFFFFF;
+    }
+    .combo-pill {
+      display: inline-block;
+      background: #60A5FA;
+      color: #0F172A;
+      font-family: 'Poppins', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .combos-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .combo-item {
+      background: #1E293B;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .combo-item:last-child { margin-bottom: 0; }
+    .combo-name { font-family: 'Poppins', sans-serif; font-size: 14.5px; font-weight: 600; color: #FFFFFF; }
+    .combo-desc { font-size: 12px; color: #CBD5E1; margin-top: 2px; }
+    .combo-price-row { display: flex; align-items: baseline; gap: 6px; justify-content: flex-end; }
+    .strike { font-size: 12px; color: #94A3B8; text-decoration: line-through; }
+    .combo-price { font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 700; color: #FFFFFF; }
+    .book-combo {
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      background: #2563EB;
+      color: #FFFFFF;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* 6. Timings & Review Box */
+    .info-card {
+      margin-top: 20px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .info-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 5px 0;
+      color: #475569;
+    }
+    .hours-row strong { color: #0F172A; font-weight: 600; }
+    .hours-row .green { color: #16A34A; font-weight: 600; }
+    .divider { border: none; border-top: 1px solid #E2E8F0; margin: 12px 0; }
+    .address-line { font-size: 13px; color: #475569; }
+
+    .review-card {
+      margin-top: 12px;
+      background: #F0FDF4;
+      border: 1.5px solid #86EFAC;
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .review-title { font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 700; color: #0F172A; }
+    .review-sub { font-size: 12px; color: #334155; }
+    .btn-rate {
+      font-family: 'Poppins', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: #16A34A;
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* 7. Footer & Sticky Bar */
+    .footer {
+      text-align: center;
+      padding: 22px 16px 8px;
+      color: #64748B;
+      font-size: 12px;
+    }
+    .footer strong { color: #334155; }
+    .footer p + p { font-size: 11px; color: #94A3B8; margin-top: 4px; }
+
+    .sticky-cta {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 440px;
+      background: #0F172A;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.2);
+      z-index: 40;
+    }
+    .sticky-title { font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 700; color: #FFFFFF; }
+    .sticky-sub { font-size: 11px; color: #94A3B8; }
+    .sticky-btn {
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      background: #2563EB;
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    /* Modal Popup */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 390px;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.3);
+    }
+    .modal-title { font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+    .wa-bubble {
+      background: #DCFCE7;
+      border: 1px solid #86EFAC;
+      color: #14532D;
+      font-size: 13px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+    .modal-note { font-size: 12.5px; color: #475569; margin-bottom: 16px; }
+    .modal-actions { display: flex; flex-direction: column; gap: 8px; }
+    .btn-primary { background: #2563EB; color: #FFFFFF; }
+    .btn-close { background: #F1F5F9; color: #334155; }
+
+    /* Toast Notice */
+    .toast {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1E293B;
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 50;
+      width: max-content;
+      max-width: 90%;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="demo-banner">
+      LIVE DEMO BY PIXEL & PIN STUDIO •
+      <a href="https://instagram.com/pixelandpin.in" target="_blank" rel="noopener">@pixelandpin.in</a>
+    </div>
+
+    <div class="content">
+      <!-- Hero Card -->
+      <section class="hero-card">
+        <span class="pill-tag">UNISEX SALON & GROOMING</span>
+        <h1 class="shop-name">Aura Unisex Salon</h1>
+        <p class="shop-loc">📍 Beltola, Guwahati • Sample Listing</p>
+        <div class="badges">
+          <span class="badge badge-rating">★ 4.8 (184 Reviews)</span>
+          <span class="badge badge-open">● Open Today • 10 AM – 9 PM</span>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-wa" onclick="openBooking('an appointment', '')">Book on WhatsApp</button>
+          <button class="btn btn-dir" onclick="showToast('Links directly to your verified Google Maps pin')">Directions</button>
+        </div>
+      </section>
+
+      <!-- Category Tabs -->
+      <div class="tabs-wrap">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="filterMenu('all', this)">All</button>
+          <button class="tab-btn" onclick="filterMenu('hair', this)">Hair</button>
+          <button class="tab-btn" onclick="filterMenu('skin', this)">Skin</button>
+          <button class="tab-btn" onclick="filterMenu('grooming', this)">Grooming</button>
+          <button class="tab-btn" onclick="filterMenu('combos', this)">Combos</button>
+        </div>
+      </div>
+
+      <!-- Services Section -->
+      <section id="services-section">
+        <div class="section-head">
+          <h2 class="section-title">Service Menu</h2>
+          <span class="section-count" id="service-count">9 Services</span>
+        </div>
+
+        <div class="service-list">
+          <div class="service-card" data-cat="hair">
+            <div class="service-info">
+              <div class="service-top">
+                <span class="service-name">Men's Haircut & Styling</span>
+                <span class="pop-badge">POPULAR</span>
+              </div>
+              <p class="service-desc">Consultation + wash + finish • 30 min</p>
+            </div>
+            <div class="service-right">
+              <span class="price">₹249</span>
+              <button class="book-mini" onclick="openBooking('Men\'s Haircut & Styling', '₹249')">Book →</button>
+            </div>
+          </div>
+
+          <div class="service-card" data-cat="hair">
+            <div class="service-info">
+              <div class="service-top">
+                <span class="service-name">Women's Haircut & Blowdry</span>
+                <span class="pop-badge">POPULAR</span>
+              </div>
+              <p class="service-desc">Layer/step cut + wash + styling • 45 min</p>
+            </div>
+            <div class="service-right">
+              <span class="price">₹499</span>
+              <button class="book-mini" onclick="openBooking('Women\'s Haircut & Blowdry', '₹499')">Book →</button>
+            </div>
+          </div>
+
+          <div class="service-card" data-cat="hair">
+            <div class="service-info">
+              <div class="service-top"><span class="service-name">Hair Spa (Deep Conditioning)</span></div>
+              <p class="service-desc">Steam + scalp massage + mask • 45 min</p>
+            </div>
+            <div class="service-right">
+              <span class="price">₹799</span>
+              <button class="book-mini" onclick="openBooking('Hair Spa (Deep Conditioning)', '₹799')">Book →</button>
+            </div>
+          </div>
+
+          <div class="service-card" data-cat="hair">
+            <div class="service-info">
+              <div class="service-top"><span class="service-name">Keratin Smooth Treatment</span></div>
+              <p class="service-desc">Frizz-free shine up to 4 months • 2 hrs</p>
+            </div>
+            <div class="service-right">
+              <span class="price">₹2,499</span>
+              <button class="book-mini" onclick="openBooking('Keratin Smooth Treatment', '₹2,499')">Book →</button>
+            </div>
+          </div>
+
+          <div class="service-card" data-cat="skin">
+            <div class="service-info">
+              <div class="service-top"><span class="service-name">Fruit Cleanup & Glow</span></div>
+              <p class="service-desc">Deep pore cleanse + steam + pack • 35 min</p>
+            </div>
+            <div class="service-right">
+              <span class="price">₹599</span>
+              <button class="book-mini" onclick="openBooking('Fruit Cleanup & Glow', '₹599')">Book →</button>
+            </div>
+          </div>
+
+          <div class="service-card" data-cat="skin">
+            <div class="service-info">
+              <div class="service-top"><span class="service-name">Detan & Brightening Pack</span></div>
+              <p class="service-desc">Face & neck instant tan removal • 25 min</p>
+            </div>
+            <div class="service-right">
+              <span class="price">₹399</span>
+              <button class="book-mini" onclick="openBooking('Detan & Brightening Pack', '₹399')">Book →</button>
+            </div>
+          </div>
+
+          <div class="service-card" data-cat="skin">
+            <div class="service-info">
+              <div class="service-top"><span class="service-name">O3+ Bridal Glow Facial</span></div>
+              <p class="service-desc">Full brightening & hydration • 60 min</p>
+            </div>
+            <div class="service-right">
+              <span class="price">₹1,499</span>
+              <button class="book-mini" onclick="openBooking('O3+ Bridal Glow Facial', '₹1,499')">Book →</button>
+            </div>
+          </div>
+
+          <div class="service-card" data-cat="grooming">
+            <div class="service-info">
+              <div class="service-top"><span class="service-name">Beard Trim & Razor Lineup</span></div>
+              <p class="service-desc">Clean shape + hot towel finish • 20 min</p>
+            </div>
+            <div class="service-right">
+              <span class="price">₹149</span>
+              <button class="book-mini" onclick="openBooking('Beard Trim & Razor Lineup', '₹149')">Book →</button>
+            </div>
+          </div>
+
+          <div class="service-card" data-cat="grooming">
+            <div class="service-info">
+              <div class="service-top"><span class="service-name">Eyebrow Threading & Upper Lip</span></div>
+              <p class="service-desc">Gentle shaping • 10 min</p>
+            </div>
+            <div class="service-right">
+              <span class="price">₹79</span>
+              <button class="book-mini" onclick="openBooking('Eyebrow Threading & Upper Lip', '₹79')">Book →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Popular Combos Navy Card -->
+      <section class="combos-card" id="combos-section">
+        <span class="combo-pill">BEST VALUE COMBOS</span>
+        <h2 class="combos-title">Save More With Packages</h2>
+
+        <div class="combo-item">
+          <div>
+            <div class="combo-name">Men's Refresh Combo</div>
+            <div class="combo-desc">Haircut + Beard Lineup + Detan Pack</div>
+          </div>
+          <div class="service-right">
+            <div class="combo-price-row">
+              <span class="strike">₹797</span>
+              <span class="combo-price">₹599</span>
+            </div>
+            <button class="book-combo" onclick="openBooking('Men\'s Refresh Combo', '₹599')">Book →</button>
+          </div>
+        </div>
+
+        <div class="combo-item">
+          <div>
+            <div class="combo-name">Women's Glow Package</div>
+            <div class="combo-desc">Haircut + Hair Spa + Fruit Cleanup</div>
+          </div>
+          <div class="service-right">
+            <div class="combo-price-row">
+              <span class="strike">₹1,897</span>
+              <span class="combo-price">₹1,499</span>
+            </div>
+            <button class="book-combo" onclick="openBooking('Women\'s Glow Package', '₹1,499')">Book →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Verified Timings & Address -->
+      <section class="info-card">
+        <h2 class="info-title">Opening Timings & Location</h2>
+        <div class="hours-row"><span>Mon – Sat</span><strong>10:00 AM – 9:00 PM</strong></div>
+        <div class="hours-row"><span>Sunday</span><strong>10:30 AM – 9:30 PM</strong></div>
+        <div class="hours-row"><span>Tuesday</span><span class="green">Open (No Weekly Off)</span></div>
+        <hr class="divider" />
+        <p class="address-line">📍 2nd Floor, Above Axis Bank, Beltola Tiniali, Guwahati — 781028</p>
+      </section>
+
+      <!-- Review Booster Strip -->
+      <section class="review-card">
+        <div>
+          <div class="review-title">Loved your visit?</div>
+          <div class="review-sub">Tap to leave a quick 5-star Google Review.</div>
+        </div>
+        <button class="btn-rate" onclick="showToast('Opens your direct 1-tap 5-Star Google Review box')">Rate Us ★</button>
+      </section>
+
+      <!-- Studio Credit Footer -->
+      <footer class="footer">
+        <p><strong>Built by Pixel & Pin Studio</strong> • 48-Hour Delivery • ₹0 Monthly Hosting</p>
+        <p>Sample demo for local salons, cafes, bakeries & clinics across India.</p>
+      </footer>
+    </div>
+
+    <!-- Sticky Bottom CTA -->
+    <div class="sticky-cta">
+      <div>
+        <div class="sticky-title">Want this for your shop?</div>
+        <div class="sticky-sub">Live in 48 hrs • Starting ₹1,199</div>
+      </div>
+      <a class="sticky-btn" href="https://instagram.com/pixelandpin.in" target="_blank" rel="noopener">DM @pixelandpin.in</a>
+    </div>
+  </div>
+
+  <!-- WhatsApp Preview Popup -->
+  <div class="modal-backdrop" id="booking-modal" onclick="closeModal(event)">
+    <div class="modal">
+      <div class="modal-title">WhatsApp Booking Preview</div>
+      <div class="wa-bubble" id="wa-preview-text"></div>
+      <p class="modal-note">On your real shop menu, tapping <strong>Book</strong> opens your own WhatsApp number with this exact service pre-filled—so customers stop asking rates one by one.</p>
+      <div class="modal-actions">
+        <a class="btn btn-primary" href="https://instagram.com/pixelandpin.in" target="_blank" rel="noopener">Get This For My Shop</a>
+        <button class="btn btn-close" onclick="closeModal()">Close Preview</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // FOR A REAL PAYING CLIENT LATER: put their 10-digit WhatsApp number inside the quotes (e.g., "919876543210").
+    // Leave blank ("") to keep Demo Preview mode active.
+    const CLIENT_WHATSAPP = "";
+
+    function filterMenu(category, clickedBtn) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      clickedBtn.classList.add('active');
+
+      const servicesSection = document.getElementById('services-section');
+      const combosSection = document.getElementById('combos-section');
+      const cards = document.querySelectorAll('.service-card');
+
+      if (category === 'combos') {
+        servicesSection.classList.add('hidden');
+        combosSection.classList.remove('hidden');
+        return;
+      }
+
+      servicesSection.classList.remove('hidden');
+      combosSection.classList.toggle('hidden', category !== 'all');
+
+      let visibleCount = 0;
+      cards.forEach(card => {
+        const match = category === 'all' || card.dataset.cat === category;
+        card.classList.toggle('hidden', !match);
+        if (match) visibleCount++;
+      });
+      document.getElementById('service-count').textContent = visibleCount + (visibleCount === 1 ? ' Service' : ' Services');
+    }
+
+    function openBooking(service, price) {
+      const priceText = price ? ` (${price})` : '';
+      const msg = `Hi Aura Unisex Salon! I saw ${service}${priceText} on your digital menu and would like to book a slot.`;
+
+      if (CLIENT_WHATSAPP) {
+        window.open(`https://wa.me/${CLIENT_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
+        return;
+      }
+
+      document.getElementById('wa-preview-text').textContent = `"${msg}"`;
+      document.getElementById('booking-modal').classList.add('open');
+    }
+
+    function closeModal(e) {
+      if (!e || e.target.id === 'booking-modal') {
+        document.getElementById('booking-modal').classList.remove('open');
+      }
+    }
+
+    let toastTimer;
+    function showToast(text) {
+      const el = document.getElementById('toast');
+      el.textContent = text;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+  </script>
+</body>
+</html>
